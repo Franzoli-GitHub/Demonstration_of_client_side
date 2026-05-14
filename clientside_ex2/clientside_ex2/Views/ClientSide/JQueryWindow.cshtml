@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Window Size (jQuery)";
+}
+
+<h2>Window Size - jQuery</h2>
+<p>Uses the jQuery <code>$(window)</code> selector to get and set window dimensions.</p>
+
+<h4>Example 1 - Get window size</h4>
+<pre><code>var innerWidth = $(window).width();
+var innerHeight = $(window).height();
+alert("InnerWidth of the window is: " + innerWidth);
+alert("InnerHeight of the window is: " + innerHeight);</code></pre>
+
+<p><strong>Live result:</strong></p>
+<p>Width: <span id="jq-width">-</span> &nbsp; Height: <span id="jq-height">-</span></p>
+<button class="btn btn-primary" id="btnGetJQ">Get with jQuery</button>
+
+<hr />
+
+<h4>Example 2 - Set window size</h4>
+<pre><code>$(window).width("480px");
+$(window).height("940px");</code></pre>
+<p>The window object will have a set size of <strong>480 x 940 pixels</strong>.</p>
+<p><em>Note: browsers do not allow scripts to resize the main window via jQuery in most modern environments.</em></p>
+
+@section Scripts {
+    <script>
+        $("#btnGetJQ").click(function () {
+            var w = $(window).width();
+            var h = $(window).height();
+            $("#jq-width").text(w + "px");
+            $("#jq-height").text(h + "px");
+        });
+    </script>
+}

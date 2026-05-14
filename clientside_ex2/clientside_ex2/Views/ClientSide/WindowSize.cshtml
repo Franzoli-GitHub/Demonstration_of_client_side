@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Window Size (Vanilla JS)";
+}
+
+<h2>Window Size - Vanilla JS</h2>
+<p>Demonstrates cross-browser inner width/height detection.</p>
+
+<pre><code>var innerWidth, innerHeight;
+if (typeof window.innerWidth !== "undefined") {
+    innerWidth = window.innerWidth;
+    innerHeight = window.innerHeight;
+} else {
+    innerWidth = document.documentElement.clientWidth;
+    innerHeight = document.documentElement.clientHeight;
+}
+alert("InnerWidth of the window is: " + innerWidth);
+alert("InnerHeight of the window is: " + innerHeight);</code></pre>
+
+<hr />
+
+<p><strong>Live result:</strong></p>
+<p>InnerWidth: <span id="result-width">-</span></p>
+<p>InnerHeight: <span id="result-height">-</span></p>
+<button class="btn btn-primary" id="btnGet">Get Window Size</button>
+
+@section Scripts {
+    <script>
+        document.getElementById("btnGet").addEventListener("click", function () {
+            var innerWidth, innerHeight;
+            if (typeof window.innerWidth !== "undefined") {
+                innerWidth = window.innerWidth;
+                innerHeight = window.innerHeight;
+            } else {
+                innerWidth = document.documentElement.clientWidth;
+                innerHeight = document.documentElement.clientHeight;
+            }
+            document.getElementById("result-width").textContent = innerWidth + "px";
+            document.getElementById("result-height").textContent = innerHeight + "px";
+        });
+    </script>
+}

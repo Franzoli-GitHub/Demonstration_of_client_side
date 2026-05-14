@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "AJAX Demo";
+}
+
+<h2>AJAX - Asynchronous XHR</h2>
+<p>Demonstrates an asynchronous <code>XMLHttpRequest</code> with a callback attached before <code>xhr.send()</code>.</p>
+
+<pre><code>var xhr = new XMLHttpRequest();
+xhr.open("GET", "/ClientSide/AjaxData", true);
+
+xhr.onreadystatechange = function (evt) {
+    if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+            console.log(xhr.responseText);
+        } else {
+            console.log("Error occurred: ", xhr.statusText);
+        }
+    }
+};
+
+xhr.send(null);</code></pre>
+
+<hr />
+
+<p><strong>Live result:</strong></p>
+<p>readyState: <span id="state">-</span> &nbsp; status: <span id="status">-</span></p>
+<p>Response: <span id="response">-</span></p>
+<button class="btn btn-primary" id="btnSend">Send Async Request</button>
+
+@section Scripts {
+    <script>
+        document.getElementById("btnSend").addEventListener("click", function () {
+            document.getElementById("state").textContent = "...";
+            document.getElementById("status").textContent = "...";
+            document.getElementById("response").textContent = "...";
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/ClientSide/AjaxData", true);
+
+            xhr.onreadystatechange = function (evt) {
+                document.getElementById("state").textContent = xhr.readyState;
+                if (xhr.readyState === 4) {
+                    document.getElementById("status").textContent = xhr.status;
+                    if (xhr.status === 200) {
+                        document.getElementById("response").textContent = xhr.responseText;
+                    } else {
+                        document.getElementById("response").textContent = "Error: " + xhr.statusText;
+                    }
+                }
+            };
+
+            xhr.send(null);
+        });
+    </script>
+}
